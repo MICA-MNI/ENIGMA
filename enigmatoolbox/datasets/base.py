@@ -1015,6 +1015,15 @@ def load_summary_stats(disorder=None):
                 'SubVol_case_vs_controls_recurrent': SubVol_case_vs_controls_recurrent,
                 'SubVol_recurrrent_vs_firstepisode': SubVol_recurrrent_vs_firstepisode}
 
+    elif disorder == "eop":
+        CortThick_case_controls = pd.read_csv(os.path.join(root_pth, 'summary_statistics',
+                                                           'eop_case-controls_CortThick.csv'), on_bad_lines='skip')
+        CortSurf_case_controls = pd.read_csv(os.path.join(root_pth, 'summary_statistics',
+                                                          'eop_case-controls_CortSurf.csv'), on_bad_lines='skip')
+
+        return {'CortThick_case_vs_controls': CortThick_case_controls,
+                'CortSurf_case_vs_controls': CortSurf_case_controls}
+
     elif disorder == "epilepsy":
         CortThick_case_controls_allepilepsy = pd.read_csv(os.path.join(root_pth, 'summary_statistics',
                                                                        'allepi_case-controls_CortThick.csv'),

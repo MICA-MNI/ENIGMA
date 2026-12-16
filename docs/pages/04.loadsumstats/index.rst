@@ -409,6 +409,53 @@ Available summary statistics tables
 
 |
 
+Early-onset psychosis
+-----------------------------------------
+Available summary statistics tables
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+| **From** `Nerland et al., 2026, Mol Psychiatry <https://www.nature.com/articles/s41380-026-03641-0>`_  |  **age, age^2, and sex correction; ComBat harmonization; FDR correction available**
+| *No adjustment for intracranial volume (ICV) was performed.*
+|    ↪ CortThick_case_vs_controls 📸
+|    ↪ CortSurf_case_vs_controls 📸
+
+Cohen's *d* and 95% confidence intervals were derived from the *t*-statistics of regression
+models fitted to ComBat-harmonized cortical measures. Standard errors were approximated
+using the delta method. P-values were FDR-corrected across 68 cortical regions separately
+for each measure using the Benjamini-Hochberg procedure.
+
+.. tabs::
+
+   .. code-tab:: py **Python** | mega
+
+        >>> from enigmatoolbox.datasets import load_summary_stats
+
+        >>> # Load summary statistics for ENIGMA-EOP
+        >>> sum_stats = load_summary_stats('eop')
+
+        >>> # Get case-control cortical thickness and surface area tables
+        >>> CT = sum_stats['CortThick_case_vs_controls']
+        >>> SA = sum_stats['CortSurf_case_vs_controls']
+
+        >>> # Extract Cohen's d values
+        >>> CT_d = CT['d_icv']
+        >>> SA_d = SA['d_icv']
+
+   .. code-tab:: matlab **Matlab** | mega
+
+        % Load summary statistics for ENIGMA-EOP
+        sum_stats = load_summary_stats('eop');
+
+        % Get case-control cortical thickness and surface area tables
+        CT = sum_stats.CortThick_case_vs_controls;
+        SA = sum_stats.CortSurf_case_vs_controls;
+
+        % Extract Cohen's d values
+        CT_d = CT.d_icv;
+        SA_d = SA.d_icv;
+
+|
+
 Epilepsy
 ----------------------------
 Available summary statistics tables
