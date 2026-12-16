@@ -5,14 +5,17 @@
 What's new?
 ======================================
 
-v3.0.0 (December 16, 2026)
+v3.0.1 (December 16, 2026)
 ------------------------------------------
 Successfully put the python version on PyPi! 
 
 ::
 
     ↪ [NEW 💾] Tons of new summary statistics               |  @miranamimi, @saratheriver
-    ↪ [DOC 📄] Updated documentations                       |  @saratheriver
+    ↪ [FIX 🐛] Fixed compatibility with NumPy 2.x           |  @saratheriver
+    ↪ [FIX 🐛] Resolved VTK array errors                    |  @saratheriver
+    ↪ [FIX 🐛] Fixed deprecated NumPy string type aliases   |  @saratheriver
+    ↪ [DOC 📄] Installation instructions using PyPI         |  @saratheriver
     
 
 v2.0.1 (October 19, 2022)
