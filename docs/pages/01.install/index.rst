@@ -1,20 +1,63 @@
 .. _install_page:
 
-.. title:: Install me
+.. title:: Installation
 
 Installation
-==============================
+============
 
-**ENIGMA TOOLBOX** is available in Python and MATLAB!
+Choose your language, then select **one** installation method.
 
 .. tabs::
 
     .. tab:: Python
 
-        Dependencies
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **Choose one option below.** Both create a Conda environment named
+        ``enigma310`` with Python 3.10 and VTK 9.3.1 and install the toolbox
+        and its dependencies. You need Conda for either option.
 
-        **ENIGMA TOOLBOX** requires Python 3.10 and the following dependencies:
+        .. tabs::
+
+            .. tab:: Option 1 – Stable release (recommended)
+
+                Choose this option for the latest stable release of ENIGMA Toolbox. Run these
+                commands in your terminal.
+
+                .. code-block:: bash
+
+                    conda create -n enigma310 -c conda-forge python=3.10 vtk=9.3.1 pip
+                    conda activate enigma310
+                    python -m pip install enigmatoolbox
+
+            .. tab:: Option 2 – Development version
+
+                Choose this option for the latest changes on GitHub.
+                You also need Git. Run these commands in your terminal.
+
+                .. code-block:: bash
+
+                    git clone https://github.com/MICA-MNI/ENIGMA.git
+                    cd ENIGMA
+                    conda env create -f environment_all_py3.10.yml
+                    conda activate enigma310
+
+        **After either option – Verify your installation**
+
+        Start Python in the activated environment and run the following code.
+        You should see the available schizophrenia table names.
+
+        .. code-block:: python
+
+            from enigmatoolbox.datasets import load_summary_stats
+
+            sum_stats = load_summary_stats('schizophrenia')
+            print(sum_stats.keys())
+
+        .. tip::
+
+            In a new terminal, run ``conda activate enigma310`` before starting
+            Python. You only need to install the toolbox once.
+
+        **Dependencies (installed automatically)**
 
         - `numpy <https://numpy.org/>`_
         - `matplotlib <https://matplotlib.org/>`_
@@ -26,109 +69,50 @@ Installation
         - `scipy <https://www.scipy.org/>`_
         - `scikit-learn <https://scikit-learn.org/stable/>`_
 
-        .. important::
-
-            We strongly recommend installing **ENIGMA TOOLBOX** in a dedicated
-            Conda environment with Python 3.10 and VTK 9.3.1 to ensure
-            compatibility with the visualization functions.
-
-        Option 1. Install from PyPI (recommended)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-        Create and activate a dedicated Conda environment, then install
-        **ENIGMA TOOLBOX** using pip:
-
-        .. code-block:: bash
-
-            conda create -n enigma310 -c conda-forge python=3.10 vtk=9.3.1 pip
-            conda activate enigma310
-            python -m pip install enigmatoolbox
-
-        Option 2. Install from GitHub
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-        To install the latest development version of **ENIGMA TOOLBOX**,
-        clone the GitHub repository and create the environment using the
-        provided YAML file:
-
-        .. code-block:: bash
-
-            git clone https://github.com/MICA-MNI/ENIGMA.git
-            cd ENIGMA
-            conda env create -f environment_all_py3.10.yml
-            conda activate enigma310
-
-        The environment file automatically installs the required dependencies
-        and **ENIGMA TOOLBOX**.
-
-        Verify your installation
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-        Launch Python and run the following:
-
-        .. code-block:: python
-
-            from enigmatoolbox.datasets import load_summary_stats
-
-            # Load summary statistics for ENIGMA-Schizophrenia
-            sum_stats = load_summary_stats('schizophrenia')
-
-            # Display available summary statistics
-            print(sum_stats.keys())
-
-        .. tip::
-
-            Remember to activate your environment each time you start
-            a new terminal session:
-
-            .. code-block:: bash
-
-                conda activate enigma310
-
     .. tab:: MATLAB
 
-        **ENIGMA TOOLBOX** was originally tested with MATLAB R2017b.
+        ENIGMA Toolbox was originally tested with MATLAB R2017b.
 
-        Installation
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **Choose one way to get the toolbox.** After downloading or cloning
+        it, follow the MATLAB path instructions below.
 
-        Download and unzip the latest version of the toolbox from
-        `GitHub <https://github.com/MICA-MNI/ENIGMA/releases/latest>`_
-        or clone the repository by running the following command in
-        your terminal:
+        .. tabs::
 
-        .. code-block:: bash
+            .. tab:: Option 1 – Download ZIP (recommended)
 
-            git clone https://github.com/MICA-MNI/ENIGMA.git
+                Open the `latest GitHub release <https://github.com/MICA-MNI/ENIGMA/releases/latest>`_
+                and select **Source code (zip)** under **Assets**.
+                Unzip the archive and locate the ``matlab`` folder inside it.
 
-        Once you have the toolbox on your computer, add it to your
-        MATLAB path:
+            .. tab:: Option 2 – Clone with Git
+
+                To get the latest development version, run this command
+                in your terminal.
+
+                .. code-block:: bash
+
+                    git clone https://github.com/MICA-MNI/ENIGMA.git
+
+        **After either option – Add the toolbox to your MATLAB path**
+
+        In MATLAB, replace the example path with the full path to the
+        ``matlab`` folder you downloaded or cloned.
 
         .. code-block:: matlab
 
             addpath(genpath('/path/to/ENIGMA/matlab/'))
 
-        Replace ``/path/to/ENIGMA/`` with the location of the downloaded
-        repository on your computer.
+        **Verify your installation**
 
-        Verify your installation
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-        Run the following commands in MATLAB:
+        Run these commands in MATLAB. You should see the available
+        schizophrenia table names.
 
         .. code-block:: matlab
 
-            % Load summary statistics for ENIGMA-Schizophrenia
             sum_stats = load_summary_stats('schizophrenia');
-
-            % Display available summary statistics
             fieldnames(sum_stats)
 
         .. tip::
 
-            To avoid adding the toolbox to your MATLAB path each time
-            you launch MATLAB, save your updated path using:
-
-            .. code-block:: matlab
-
-                savepath
+            To keep the updated path for future MATLAB sessions, run
+            ``savepath`` once.

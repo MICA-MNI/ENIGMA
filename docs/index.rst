@@ -234,5 +234,5 @@ ________________________________________________________________________________
 Core developers 👩🏻‍💻
 -------------------------
 
-- **Sara Larivière**, *MICA Lab - Montreal Neurological Institute*
+- **Sara Larivière**, *SLIC - Université de Sherbrooke*
 - **Boris Bernhardt**, *MICA Lab - Montreal Neurological Institute*

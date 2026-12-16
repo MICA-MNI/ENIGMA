@@ -5,6 +5,16 @@
 What's new?
 ======================================
 
+v3.0.0 (December 16, 2026)
+------------------------------------------
+Successfully put the python version on PyPi! 
+
+::
+
+    ↪ [NEW 💾] Tons of new summary statistics               |  @miranamimi, @saratheriver
+    ↪ [DOC 📄] Updated documentations                       |  @saratheriver
+    
+
 v2.0.1 (October 19, 2022)
 ------------------------------------------
 Trying to put the python version on PyPi

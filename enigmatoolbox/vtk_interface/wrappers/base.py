@@ -371,16 +371,16 @@ def BSWrapVTKObject(obj):
 
 
 def _string_to_numpy(a):
-    dtype = np.string_
+    dtype = np.bytes_
     if isinstance(a, vtk.vtkUnicodeStringArray):
-        dtype = np.unicode_
+        dtype = np.str_
     shape = a.GetNumberOfTuples(), a.GetNumberOfComponents()
     an = [a.GetValue(i) for i in range(a.GetNumberOfValues())]
     return np.asarray(an, dtype=dtype).reshape(shape)
 
 
 def _numpy_to_string(a, array_type=None):
-    if np.issubdtype(a.dtype, np.string_) or array_type == VTK_STRING:
+    if np.issubdtype(a.dtype, np.bytes_) or array_type == VTK_STRING:
         av = vtk.vtkStringArray()
     else:
         av = vtk.vtkUnicodeStringArray()

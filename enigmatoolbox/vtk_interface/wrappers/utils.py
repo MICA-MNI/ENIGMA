@@ -200,7 +200,7 @@ def generate_random_string(size=20, n_reps=10, exclude_list=None,
 
 
 def is_numpy_string(dtype):
-    if np.issubdtype(dtype, np.string_) or np.issubdtype(dtype, np.unicode_):
+    if np.issubdtype(dtype, np.bytes_) or np.issubdtype(dtype, np.str_):
         return True
     return False
 
