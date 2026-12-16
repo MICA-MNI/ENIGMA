@@ -18,14 +18,16 @@ TEST_REQUIRES = [
         'pytest', 'coverage', 'pytest-cov', 'coveralls',
     ]
 
-INSTALL_REQUIRES = ['numpy>=1.11.0',
-                    'scipy>=0.17.0',
-                    'scikit-learn>=0.20.0',
-                    'matplotlib>=2.0.0',
-                    'vtk>=8.1.0',
-                    'nibabel',
-                    'pillow',
-                    'pandas']
+INSTALL_REQUIRES = [
+    'numpy>=1.11.0',
+    'scipy>=0.17.0',
+    'scikit-learn>=0.20.0',
+    'matplotlib>=2.0.0',
+    'vtk==9.3.1',
+    'nibabel',
+    'pillow',
+    'pandas',
+]
 
 
 here = path.abspath(path.dirname(__file__))
@@ -57,15 +59,13 @@ setup(
         'Topic :: Software Development :: Build Tools',
         'Topic :: Scientific/Engineering',
         'License :: OSI Approved :: BSD License',
-        'Programming Language :: Python',
-        'Programming Language :: Python :: 3.5',
-        'Programming Language :: Python :: 3.6',
-        'Programming Language :: Python :: 3.7',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.10',
         'Programming Language :: Python :: 3 :: Only',
     ],
     keywords='enigma surface connectivity atrophy',
     packages=find_packages(exclude=['contrib', 'docs']),
-    python_requires='>=3.5',
+    python_requires='>=3.10,<3.11',
     install_requires=INSTALL_REQUIRES,
     extras_require={
         'test': TEST_REQUIRES + INSTALL_REQUIRES,
