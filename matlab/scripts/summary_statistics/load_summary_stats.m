@@ -309,7 +309,7 @@ switch disorder
         summary_stats.SubVol_case_vs_controls = readtable('scz_case-controls_SubVol.csv');
         summary_stats.SubVol_case_vs_controls_mean = readtable('scz_case-controls_SubVol_mean.csv');
         summary_stats.Schizo_CortThick = readtable('Schizophrenia_case-controls_CortThick.csv');
-        summary_stats.Schizo_SubVol = readtable('Schizophrenia_case-control_SubVol.csv');
+        summary_stats.Schizo_SubVol = readtable('Schizophrenia_case-controls_SubVol.csv');
 
     case 'schizotypy'
         summary_stats.CortThick_Controlling_SmokingStatus = readtable('schizotypy_SmokingCN.csv');

@@ -5,9 +5,9 @@
 .. image:: https://img.shields.io/badge/license-BSD-brightgreen
    :target: https://opensource.org/licenses/BSD-3-Clause
 
-.. image:: https://readthedocs.org/projects/pip/badge/?version=stable
-    :target: https://pip.pypa.io/en/stable/?badge=stable
-    :alt: Documentation Status   
+.. image:: https://readthedocs.org/projects/enigma-toolbox/badge/?version=latest
+    :target: https://enigma-toolbox.readthedocs.io/en/latest/
+    :alt: Documentation Status
 
 .. image:: https://circleci.com/gh/MICA-MNI/ENIGMA/tree/master.svg?style=shield
     :target: https://circleci.com/gh/MICA-MNI/ENIGMA/tree/master
@@ -24,17 +24,9 @@
 .. image:: https://img.shields.io/github/stars/MICA-MNI/ENIGMA.svg?style=flat&label=%E2%AD%90%EF%B8%8F%20give%20us%20some%20love&color=brightgreen
     :target: https://github.com/MICA-MNI/ENIGMA/stargazers
 
-.. raw:: html
-
-    <hr>
-
 .. image::  https://github.com/saratheriver/enigma-extra/blob/master/title.png?raw=true
     :align: center
     :scale: 50%
-
-.. raw:: html
-
-    <hr>
 
 The **ENIGMA TOOLBOX** is an open source repository for (*i*) accessing 100+ ENIGMA-derived statistical maps, (*ii*) 
 visualizing and manipulating cortical and subcortical surface data, and (*iii*) contextualizing neuroimaging findings 
@@ -70,23 +62,47 @@ Check out our expandable online documentation at http://enigma-toolbox.readthedo
 Installation 🔨
 ---------------------------------------------
 
-To install the Toolbox in ``Python``, run the following in your terminal:
+Python
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ENIGMA Toolbox requires Python 3.10 and VTK 9.3.1.
+
+**Option 1. Install using pip (recommended)**
+
+Create and activate a dedicated environment:
+
+.. code-block:: bash
+
+    conda create -n enigma310 python=3.10 vtk=9.3.1 -c conda-forge
+    conda activate enigma310
+    python -m pip install enigmatoolbox
+
+**Option 2. Install from GitHub**
 
 .. code-block:: bash
 
     git clone https://github.com/MICA-MNI/ENIGMA.git
     cd ENIGMA
-    python setup.py install
+    conda env create -f environment_all_py3.10.yml
+    conda activate enigma310
 
-|
+**Verify your installation**
 
-To install the Toolbox in ``Matlab``, run the following in your terminal:
+.. code-block:: python
+
+    import enigmatoolbox
+    print(enigmatoolbox.__version__)
+
+MATLAB
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Clone the repository:
 
 .. code-block:: bash
 
     git clone https://github.com/MICA-MNI/ENIGMA.git
 
-And then simply run the following in Matlab:
+Then add the Toolbox to your MATLAB path:
 
 .. code-block:: matlab
 
@@ -100,7 +116,3 @@ Acknowledgements 💕
 Please acknowledge this work using the citation below:
 
     Larivière, S., Paquola, C., Park, By. Royer, J., Wang, Y., Benkarim, O., Vos de Wael, R., Valk, S., Thomopoulos, S.I., Kirschner, M., Lewis, L.B., Evans, A.C., Sisodiya, S.M., McDonald, C.R., Thompson, P.T, Bernhardt, B.C.. The ENIGMA Toolbox: multiscale neural contextualization of multisite neuroimaging datasets. *Nat Methods* **18**, 698–700 (2021). https://doi.org/10.1038/s41592-021-01186-4
-
-.. raw:: html
-
-    <hr>

@@ -25,6 +25,7 @@ INSTALL_REQUIRES = [
     'matplotlib>=2.0.0',
     'vtk==9.3.1',
     'nibabel',
+    'nilearn',
     'pillow',
     'pandas',
 ]
@@ -77,5 +78,5 @@ setup(
         'Bug Reports': 'https://github.com/MICA-MNI/ENIGMA/issues',
         'Source': 'https://github.com/MICA-MNI/ENIGMA',
     },
-    download_url='https://github.com/MICA-MNI/ENIGMA/releases/download/v2.0.3/enigmatoolbox-2.0.3.tar.gz',
+    download_url=f'https://github.com/MICA-MNI/ENIGMA/releases/download/v{__version__}/enigmatoolbox-{__version__}.tar.gz',
 )
